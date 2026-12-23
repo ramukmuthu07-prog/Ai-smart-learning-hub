@@ -1,28 +1,29 @@
-# AI Smart Learning Hub — starter foundation
+# AI Smart Learning Hub
 
-India-first education marketplace for Classes 1–10, with student, teacher, parent and admin portals.
+India-first learning and tuition marketplace for Classes 1–10.
 
-## Included
-- Next.js + React + TypeScript starter website
-- Responsive landing page describing all four portals
-- Teacher membership pricing display (₹299 / ₹599 / ₹999 monthly)
-- Prisma mapping for the initial Neon `users`, `user_roles`, teacher, parent and student profile tables
-- `/api/health` endpoint to verify the Neon PostgreSQL connection
-- `.env.example` (no credentials)
+## Current foundation
+- Next.js 15 / React 19 / TypeScript
+- Prisma 6 with the existing Neon PostgreSQL schema
+- Public landing page and role-specific registration entry points
+- Student, teacher and parent account registration; admin accounts are not publicly self-registered
+- Email/password sign-in with hashed passwords and database-backed sessions
+- Protected role-aware dashboard foundation
+- Student registration is free (₹0); teacher membership plans are displayed separately
 
 ## Local setup
-1. Install Node.js 20.9+.
-2. Copy `.env.example` to `.env.local`.
-3. Put your Neon pooled or direct PostgreSQL connection string in `DATABASE_URL` locally. Keep credentials private; never commit `.env.local`.
-4. Run `npm install`.
-5. Run `npx prisma generate`.
-6. Run `npm run dev` and open `http://localhost:3000`.
-7. Open `http://localhost:3000/api/health` to test database connectivity.
+1. Install Node.js 20.9 or later.
+2. Copy `.env.example` to `.env.local` and set `DATABASE_URL` to your Neon connection string. Never commit secrets.
+3. Install packages with `npm ci`.
+4. Generate the Prisma client with `npx prisma generate`.
+5. Start the app with `npm run dev`.
+6. Check the database connection at `/api/health`.
 
-## Deployment
-Import this project into a Git provider, then import that repository into Vercel. Add `DATABASE_URL` as a Vercel environment variable for Preview and Production, then deploy. Do not place database credentials in frontend code or public environment variables.
+## Important database safety
+The application uses the existing Prisma models and maps the legacy `users_new` table so it is represented in the Prisma schema. This project package does not run `prisma db push`, migrations, or any database-changing SQL automatically. Review schema differences before any database change.
 
-## Important scope
-This is a starter foundation, not a production-ready marketplace. Authentication, email/phone verification, server-side role authorization, teacher document review, payment webhooks, subscription lifecycle enforcement, audit logging, rate limiting, privacy/consent flows, and database migrations must be implemented and tested before real users or payments are enabled. Do not expose admin routes until server-side authorization is in place.
+## Registration
+Public registration is available for Student, Teacher and Parent/Guardian. Admin access must be provisioned separately. Student registration has no fee. Teacher verification and paid membership activation are separate steps; payment processing is not enabled in this foundation.
 
-The Prisma schema maps only the core profile tables from the initial SQL. Add the remaining models and proper migrations as the marketplace modules are implemented. Avoid `prisma db push` against a production database; use reviewed migrations for production.
+## Next modules
+Doubt Q&A, quizzes, assignments, reminders, tuition discovery/enrolment, parent-child linking, teacher verification workflow, subscriptions/payments and admin operations.
