@@ -1,4 +1,7 @@
-node_modules\n.next\n.env\n.env.local\n*.log\nEOF
-cat > /mnt/data/ai-smart-learning-hub/.env.example <<'EOF'
-# Copy to .env.local. Never commit real credentials.
-DATABASE_URL="postgresql://USER:PASSWORD@HOST/DB?sslmode=require"
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+*.log
+.vercel/
